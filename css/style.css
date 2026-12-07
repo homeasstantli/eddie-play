@@ -1,0 +1,95 @@
+/* Eddie Simulator — warm bean-room visual theme. No external fonts. */
+:root {
+  color-scheme: light;
+  --cream: #fff8e9; --paper: #fffdf6; --ink: #35432d;
+  --muted: #70785f; --green: #80a64e; --line: #dce2c8;
+  --peach: #f3c5a7; --shadow: 0 8px 24px #43512c12;
+  font-family: ui-rounded, 'SF Pro Rounded', 'Trebuchet MS', system-ui, sans-serif;
+  background: var(--cream); color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; padding: clamp(12px, 3vw, 28px); background: radial-gradient(ellipse at 50% 0%, #edf1d9, transparent 65%), var(--cream); transition: background .4s, color .4s; }
+main, .app, #app { width: min(100%, 1040px); margin-inline: auto; }
+h1 { margin: 12px 0 4px; font-size: clamp(1.8rem, 5vw, 2.8rem); letter-spacing: -.04em; }
+h2, p { line-height: 1.5; }
+#age { color: var(--muted); font-size: .85rem; font-weight: 600; }
+#stage { position: relative; width: 100%; min-height: 280px; height: clamp(300px, 64svh, 720px); overflow: hidden; margin-block: 20px; border: 1px solid var(--line); border-radius: 32px; background: #f0e6d2; box-shadow: var(--shadow); isolation: isolate; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#speech { position: absolute; z-index: 2; top: 16px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 32px); width: max-content; margin: 0; padding: 10px 18px; border-radius: 20px; color: var(--ink); background: #fffdf6f2; box-shadow: 0 3px 12px #35432d12; text-align: center; font-weight: 600; pointer-events: none; }
+#speech:empty { display: none; }
+.animal-bubble { position: absolute; z-index: 3; left: 0; top: 0; max-width: 46%; width: max-content; padding: 6px 12px; border-radius: 16px; color: var(--ink); background: #fffdf6f5; box-shadow: 0 3px 10px #35432d22; font-size: .85rem; font-weight: 700; pointer-events: none; will-change: transform; }
+.animal-bubble::after { content: ''; position: absolute; bottom: -6px; left: 12px; border: 6px solid transparent; border-top-color: #fffdf6f5; border-bottom: 0; }
+.animal-bubble[hidden] { display: none; }
+#score { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); background: var(--paper); padding: 6px 12px; border-radius: 12px; }
+.stats, #stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-block: 16px; }
+.stat { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); font-size: .85rem; font-weight: 700; }
+.stat .bar, .stat .track { height: 9px; margin-top: 9px; overflow: hidden; border-radius: 20px; background: #e9ecd9; }
+.stat .fill { height: 100%; min-height: 8px; max-width: 100%; border-radius: inherit; background: var(--green); transition: width .5s ease, background .3s; }
+.stat[data-stat=fun] .fill { background: #d9a34c; }
+.stat[data-stat=energy] .fill { background: #9992bf; }
+.stat[data-stat=clean] .fill { background: #74ada9; }
+.stat.low { border-color: #bd794e; }
+.stat.low .fill { background: #bd794e; }
+.actions, #actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-block: 16px; }
+button { font: inherit; }
+button[data-action] { min-height: 52px; padding: 12px 16px; border: 1px solid #cdd7b7; border-radius: 18px; background: #edf2df; color: #35432d; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 #d1dabb; transition: transform .15s, background .15s; -webkit-tap-highlight-color: transparent; }
+button[data-action=feed] { background: #f7e5bf; border-color: #e5cca1; box-shadow: 0 3px 0 #e5cca1; }
+button[data-action=bath] { background: #dfefec; border-color: #bdd6d0; box-shadow: 0 3px 0 #bdd6d0; }
+button[data-action=sleep] { background: #e9e3f4; border-color: #d0c6e0; box-shadow: 0 3px 0 #d0c6e0; }
+button[data-action]:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+button:focus-visible, a:focus-visible { outline: 3px solid #486b31; outline-offset: 4px; }
+button:disabled { opacity: .55; cursor: default; box-shadow: none; }
+body.asleep { --cream: #20283b; --paper: #303950; --ink: #f2eedf; --muted: #c3c9d5; --line: #49536b; background: #20283b; }
+body.asleep #stage { background: #29324b; }
+body.asleep #speech { background: #303950f2; }
+body.asleep .stat .bar, body.asleep .stat .track { background: #46516a; }
+@media (hover: hover) { button[data-action]:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-1px); } }
+@media (max-width: 480px) { .stats, #stats, .actions, #actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } #stage { border-radius: 24px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* Integration (Claude): score badge sits over the 3D view. */
+#score { position: absolute; z-index: 2; top: 16px; right: 16px; }
+
+.infinite { display: block; width: 100%; margin: -4px 0 12px; padding: 12px 16px; border: 2px solid #cfe3b5; border-radius: 18px; background: #f3f9e8; color: #43602a; font-weight: 700; cursor: pointer; }
+.couchpick { display: block; width: 100%; margin: -4px 0 12px; padding: 12px 16px; border: 2px solid #f0cdb8; border-radius: 18px; background: #fdf0e8; color: #8a4f35; font-weight: 700; cursor: pointer; }
+.infinite.on { background: #8bc34a; border-color: #6fa532; color: #fff; box-shadow: 0 0 0 3px rgba(139, 195, 74, 0.25); }
+
+.settingsbtn { display: block; width: 100%; margin: -4px 0 12px; padding: 12px 16px; border: 2px solid #d9d4e8; border-radius: 18px; background: #f1eefa; color: #4a4170; font-weight: 700; cursor: pointer; }
+.settingsbtn[aria-expanded="true"] { background: #e3ddf6; }
+.settings[hidden] { display: none; }
+
+/* settings lives in the top-right corner of the screen, panel drops down under it */
+.settingsbtn { position: absolute; top: 12px; right: 12px; z-index: 20; width: auto; margin: 0; padding: 8px 14px; border-radius: 999px; box-shadow: 0 2px 8px rgba(60, 50, 90, 0.15); }
+.settings { position: absolute; top: 58px; right: 12px; z-index: 20; width: min(300px, calc(100vw - 24px)); padding: 10px; border-radius: 18px; background: rgba(255, 252, 244, 0.97); box-shadow: 0 8px 28px rgba(60, 50, 90, 0.25); }
+.settings .infinite, .settings .couchpick { margin: 0 0 8px; }
+.settings .couchpick:last-child { margin-bottom: 0; }
+
+/* grocery-run movie overlay */
+#movie[hidden]{display:none}
+#movie{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(20,24,18,.82)}
+#movie svg{width:min(96vw,170vh);height:auto;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#movie-close{position:absolute;top:14px;right:14px;padding:10px 18px;border:0;border-radius:999px;background:#fffaf0;color:#33422a;font:700 16px system-ui,sans-serif;cursor:pointer}
+svg text{font-family:system-ui,-apple-system,Segoe UI,sans-serif}.a{animation-duration:16s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}.bob{animation:bob .45s ease-in-out infinite alternate}.wheel{transform-box:fill-box;transform-origin:center}
+@keyframes bob{to{transform:translateY(-7px)}}@keyframes cloud{to{transform:translateX(120px)}}@media (prefers-reduced-motion:reduce){.a,.bob{animation-play-state:paused}}
+@keyframes car{0%{transform:translate(-380px,0px)}22%{transform:translate(250px,0px)}72%{transform:translate(250px,0px)}96%{transform:translate(1500px,0px)}100%{transform:translate(1500px,0px)}}@keyframes spin{0%{transform:rotate(0)}22%{transform:rotate(700deg)}72%{transform:rotate(700deg)}96%{transform:rotate(1700deg)}100%{transform:rotate(1700deg)}}
+@keyframes eO{0%{transform:translate(-340px,-30px);opacity:1}22%{transform:translate(290px,-30px);opacity:1}25%{transform:translate(290px,-30px);opacity:1}27%{transform:translate(400px,-110px);opacity:1}29%{transform:translate(540px,0px);opacity:1}30%{transform:translate(540px,0px);opacity:1}37%{transform:translate(905px,-40px);opacity:1}37.6%{transform:translate(905px,-40px);opacity:0}59.4%{transform:translate(905px,-40px);opacity:0}60%{transform:translate(905px,-40px);opacity:1}67%{transform:translate(540px,0px);opacity:1}68.5%{transform:translate(410px,-110px);opacity:1}70%{transform:translate(290px,-30px);opacity:1}72%{transform:translate(290px,-30px);opacity:1}96%{transform:translate(1540px,-30px);opacity:1}100%{transform:translate(1540px,-30px);opacity:1}}
+@keyframes lO{0%{transform:translate(-450px,-30px);opacity:1}22%{transform:translate(180px,-30px);opacity:1}25%{transform:translate(180px,-30px);opacity:1}27%{transform:translate(330px,-120px);opacity:1}29%{transform:translate(450px,0px);opacity:1}30%{transform:translate(450px,0px);opacity:1}37%{transform:translate(800px,-30px);opacity:1}37.6%{transform:translate(800px,-30px);opacity:0}59.4%{transform:translate(800px,-30px);opacity:0}60%{transform:translate(800px,-30px);opacity:1}67%{transform:translate(470px,0px);opacity:1}68.5%{transform:translate(320px,-110px);opacity:1}70%{transform:translate(180px,-30px);opacity:1}72%{transform:translate(180px,-30px);opacity:1}96%{transform:translate(1430px,-30px);opacity:1}100%{transform:translate(1430px,-30px);opacity:1}}
+@keyframes outer{0%{opacity:1}37%{opacity:1}39.5%{opacity:0}58.8%{opacity:0}60.5%{opacity:1}100%{opacity:1}}@keyframes inner{0%{opacity:0}38%{opacity:0}39.7%{opacity:1}58%{opacity:1}59.4%{opacity:0}100%{opacity:0}}
+@keyframes party{0%{transform:translate(100px,0px)}40.5%{transform:translate(100px,0px)}44%{transform:translate(330px,0px)}48%{transform:translate(560px,0px)}56%{transform:translate(780px,0px)}100%{transform:translate(780px,0px)}}@keyframes bag{0%{opacity:0}59.5%{opacity:0}60%{opacity:1}100%{opacity:1}}
+@keyframes c1{0%{opacity:1}35%{opacity:1}37%{opacity:0}100%{opacity:0}}@keyframes c2{0%{opacity:0}38%{opacity:0}40%{opacity:1}57%{opacity:1}59%{opacity:0}100%{opacity:0}}@keyframes c3{0%{opacity:0}60%{opacity:0}62%{opacity:1}94%{opacity:1}97%{opacity:0}100%{opacity:0}}
+@keyframes i1{0%{opacity:0;transform:translateY(-110px)}42.7%{opacity:0;transform:translateY(-110px)}44.3%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}@keyframes i2{0%{opacity:0;transform:translateY(-110px)}45.7%{opacity:0;transform:translateY(-110px)}47.3%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}@keyframes i3{0%{opacity:0;transform:translateY(-110px)}49.2%{opacity:0;transform:translateY(-110px)}50.8%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}@keyframes i4{0%{opacity:0;transform:translateY(-110px)}52.2%{opacity:0;transform:translateY(-110px)}53.8%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}
+@keyframes b1{0%{opacity:0}43%{opacity:0}43.6%{opacity:1}46%{opacity:1}46.6%{opacity:0}100%{opacity:0}}@keyframes b2{0%{opacity:0}46.5%{opacity:0}47.1%{opacity:1}49.5%{opacity:1}50.1%{opacity:0}100%{opacity:0}}@keyframes b3{0%{opacity:0}50%{opacity:0}50.6%{opacity:1}52.5%{opacity:1}53.1%{opacity:0}100%{opacity:0}}@keyframes b4{0%{opacity:0}53%{opacity:0}53.6%{opacity:1}56%{opacity:1}56.6%{opacity:0}100%{opacity:0}}@keyframes beep{0%{opacity:0}56.3%{opacity:0}56.9%{opacity:1}58%{opacity:1}58.6%{opacity:0}100%{opacity:0}}
+
+/* playground movie overlay */
+#movie-play[hidden]{display:none}
+#movie-play{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(20,24,18,.82)}
+#movie-play svg{width:min(96vw,170vh);height:auto;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#movie-play-close{position:absolute;top:14px;right:14px;padding:10px 18px;border:0;border-radius:999px;background:#fffaf0;color:#33422a;font:700 16px system-ui,sans-serif;cursor:pointer}
+svg text{font-family:system-ui,-apple-system,Segoe UI,sans-serif}.k{animation-timing-function:ease-in-out;animation-iteration-count:infinite}.bob{animation:bob .45s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-7px)}}@keyframes cloud{to{transform:translateX(120px)}}@media (prefers-reduced-motion:reduce){.k,.bob{animation-play-state:paused}}
+@keyframes swing{0%{transform:rotate(-24deg)}100%{transform:rotate(24deg)}}
+@keyframes luck{0%{transform:translate(725px,560px) rotate(0deg);opacity:1}8%{transform:translate(725px,560px) rotate(0deg);opacity:1}38%{transform:translate(812px,300px) rotate(0deg);opacity:1}44%{transform:translate(812px,300px) rotate(-8deg);opacity:1}66%{transform:translate(1075px,548px) rotate(-28deg);opacity:1}70%{transform:translate(1085px,560px) rotate(0deg);opacity:1}74%{transform:translate(1085px,560px) rotate(0deg);opacity:1}96%{transform:translate(725px,560px) rotate(0deg);opacity:1}100%{transform:translate(725px,560px) rotate(0deg);opacity:1}}
+@keyframes whee{0%{opacity:0}46%{opacity:0}50%{opacity:1}64%{opacity:1}68%{opacity:0}100%{opacity:0}}@keyframes high{0%{opacity:0}10%{opacity:0}14%{opacity:1}40%{opacity:1}44%{opacity:0}100%{opacity:0}}
+
+/* cast mode (?scene=play|drive): nothing but the animation */
+.cast #movie-close, .cast #movie-play-close { display: none !important; }
+.cast #app { visibility: hidden; }

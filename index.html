@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Eddie Simulator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app">
+    <header class="top">
+      <h1 id="title">Eddie</h1>
+      <span id="age" class="age">Day 1</span>
+    </header>
+
+    <section class="stats" id="stats">
+      <div class="stat" data-stat="hunger"><span class="label">Tummy</span><div class="bar"><div class="fill"></div></div></div>
+      <div class="stat" data-stat="fun"><span class="label">Fun</span><div class="bar"><div class="fill"></div></div></div>
+      <div class="stat" data-stat="energy"><span class="label">Energy</span><div class="bar"><div class="fill"></div></div></div>
+      <div class="stat" data-stat="clean"><span class="label">Clean</span><div class="bar"><div class="fill"></div></div></div>
+    </section>
+
+    <div id="stage">
+      <canvas aria-label="Eddie the edamame"></canvas>
+      <div id="speech" class="speech" hidden></div>
+      <div id="score" class="score" hidden></div>
+      <button id="settings-btn" class="settingsbtn" type="button" aria-expanded="false" aria-controls="settings">⚙ Settings</button>
+        <div id="settings" class="settings" hidden>
+          <button class="infinite" data-action="infinite" type="button">∞ Infinite play: OFF</button>
+          <button class="couchpick" data-action="couchpick" type="button">Couch: Auto</button>
+          <button class="couchpick" data-action="gamepick" type="button">Game: Random</button>
+          <button class="couchpick" data-action="roompick" type="button">Room: Auto</button>
+          <button class="couchpick" data-action="drive" type="button">🛒 Drive to the supermarket</button>
+        </div>
+    </div>
+
+    <nav class="actions">
+      <button data-action="feed">Feed</button>
+      <button data-action="play">Play</button>
+      <button data-action="bath">Bath</button>
+      <button data-action="sleep">Sleep</button>
+    </nav>
+    <p class="hint">Rub Eddie to pet. Double-tap him for the computer, triple-tap for TV. In Play, tap anywhere to keep the ball up.</p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="js/game.js?v=2"></script>
+<div id="movie" hidden><button id="movie-close" type="button">✕ Close</button>
+<svg viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Animation: Eddie and Lucky drive to the supermarket, shop for groceries, and drive home">
+<defs>
+<pattern id="chk" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#f4f1e8"/><rect width="40" height="40" fill="#d8e6ee"/><rect x="40" y="40" width="40" height="40" fill="#d8e6ee"/></pattern>
+<g id="eddie"><rect x="-22" y="-44" width="15" height="44" rx="7" fill="#4a3426"/><rect x="7" y="-44" width="15" height="44" rx="7" fill="#4a3426"/><rect x="-40" y="-150" width="80" height="118" rx="40" fill="#a8d5ae"/><ellipse cx="-12" cy="-128" rx="14" ry="8" fill="#c9e8ce" opacity=".7"/><circle cx="-14" cy="-100" r="5.5" fill="#1a1a1a"/><circle cx="14" cy="-100" r="5.5" fill="#1a1a1a"/><ellipse cx="-26" cy="-86" rx="7" ry="4.5" fill="#f2a8b0" opacity=".7"/><ellipse cx="26" cy="-86" rx="7" ry="4.5" fill="#f2a8b0" opacity=".7"/><path d="M-9 -84 q9 9 18 0" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/></g>
+<g id="lucky"><ellipse cx="-14" cy="-150" rx="10" ry="28" fill="#e6d3b3" transform="rotate(-10 -14 -150)"/><ellipse cx="14" cy="-150" rx="10" ry="28" fill="#e6d3b3" transform="rotate(10 14 -150)"/><ellipse cx="-14" cy="-150" rx="5" ry="20" fill="#f2b8bd" transform="rotate(-10 -14 -150)"/><ellipse cx="14" cy="-150" rx="5" ry="20" fill="#f2b8bd" transform="rotate(10 14 -150)"/><ellipse cx="0" cy="-48" rx="34" ry="42" fill="#d9c3a0"/><ellipse cx="-17" cy="-5" rx="15" ry="8" fill="#cdb58f"/><ellipse cx="17" cy="-5" rx="15" ry="8" fill="#cdb58f"/><circle cx="0" cy="-102" r="27" fill="#e6d3b3"/><circle cx="-9" cy="-106" r="3.5" fill="#1a1a1a"/><circle cx="9" cy="-106" r="3.5" fill="#1a1a1a"/><ellipse cx="0" cy="-97" rx="4" ry="3" fill="#f08a9a"/><path d="M-16 -80 q16 9 32 0" fill="none" stroke="#f08a4b" stroke-width="7" stroke-linecap="round"/></g>
+<g id="bag"><path d="M36 -46 l4 -50 h40 l4 50z" fill="#c9955a"/><path d="M44 -96 l-4 -16 l12 8 l8 -14 l8 14 l12 -8 l-4 16z" fill="#58a550"/><rect x="48" y="-78" width="28" height="18" rx="3" fill="#fff4e0" opacity=".85"/></g>
+</defs>
+<g class="a" style="animation-name:outer">
+<rect width="1280" height="720" fill="#a8dcff"/>
+<circle cx="170" cy="110" r="52" fill="#fff3a0"/>
+<g class="a" style="animation-name:cloud;animation-duration:9s;animation-direction:alternate"><ellipse cx="420" cy="120" rx="90" ry="28" fill="#fff"/><ellipse cx="480" cy="104" rx="60" ry="26" fill="#fff"/></g>
+<g class="a" style="animation-name:cloud;animation-duration:11s;animation-direction:alternate"><ellipse cx="930" cy="90" rx="80" ry="24" fill="#fff"/><ellipse cx="980" cy="76" rx="50" ry="22" fill="#fff"/></g>
+<rect y="500" width="1280" height="220" fill="#8fdc7b"/>
+<rect x="640" y="240" width="600" height="300" fill="#f4ead2"/><rect x="620" y="212" width="640" height="32" rx="6" fill="#c9453a"/>
+<rect x="760" y="262" width="360" height="62" rx="10" fill="#2f7d4f"/><text x="940" y="307" font-size="40" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing="2">SUPERMARKET</text>
+<rect x="670" y="396" width="180" height="144" fill="#bfe4ff"/><rect x="960" y="396" width="250" height="144" fill="#bfe4ff"/><rect x="866" y="388" width="78" height="152" fill="#9fd3ff" stroke="#6aa8d6" stroke-width="4"/><rect x="640" y="338" width="30" height="40" fill="#c9453a"/><rect x="670" y="338" width="30" height="40" fill="#fff4e0"/><rect x="700" y="338" width="30" height="40" fill="#c9453a"/><rect x="730" y="338" width="30" height="40" fill="#fff4e0"/><rect x="760" y="338" width="30" height="40" fill="#c9453a"/><rect x="790" y="338" width="30" height="40" fill="#fff4e0"/><rect x="820" y="338" width="30" height="40" fill="#c9453a"/><rect x="850" y="338" width="30" height="40" fill="#fff4e0"/><rect x="880" y="338" width="30" height="40" fill="#c9453a"/><rect x="910" y="338" width="30" height="40" fill="#fff4e0"/><rect x="940" y="338" width="30" height="40" fill="#c9453a"/><rect x="970" y="338" width="30" height="40" fill="#fff4e0"/><rect x="1000" y="338" width="30" height="40" fill="#c9453a"/><rect x="1030" y="338" width="30" height="40" fill="#fff4e0"/><rect x="1060" y="338" width="30" height="40" fill="#c9453a"/><rect x="1090" y="338" width="30" height="40" fill="#fff4e0"/><rect x="1120" y="338" width="30" height="40" fill="#c9453a"/><rect x="1150" y="338" width="30" height="40" fill="#fff4e0"/><rect x="1180" y="338" width="30" height="40" fill="#c9453a"/><rect x="1210" y="338" width="30" height="40" fill="#fff4e0"/>
+<rect x="0" y="540" width="1280" height="110" fill="#6b6f78"/><g fill="#fff6e5"><rect x="40" y="592" width="90" height="10" rx="3"/><rect x="220" y="592" width="90" height="10" rx="3"/><rect x="400" y="592" width="90" height="10" rx="3"/><rect x="580" y="592" width="90" height="10" rx="3"/><rect x="760" y="592" width="90" height="10" rx="3"/><rect x="940" y="592" width="90" height="10" rx="3"/><rect x="1120" y="592" width="90" height="10" rx="3"/></g>
+<rect x="60" y="330" width="26" height="190" fill="#8b5a35"/><circle cx="73" cy="300" r="90" fill="#58a550"/>
+<g transform="translate(0,580)">
+<g class="a" style="animation-name:car"><rect x="-170" y="-95" width="340" height="60" rx="18" fill="#e2574c"/><rect x="60" y="-125" width="110" height="40" rx="12" fill="#e2574c"/><rect x="40" y="-150" width="8" height="58" rx="3" fill="#bfe4ff" opacity=".7"/><circle cx="162" cy="-70" r="10" fill="#fff7b0"/><circle cx="-166" cy="-70" r="8" fill="#ffb4a8"/>
+<g transform="translate(-100,-30)"><g class="a wheel" style="animation-name:spin;animation-timing-function:ease-in-out"><circle r="30" fill="#2b2b30"/><circle r="12" fill="#d8d8d8"/><rect x="-26" y="-3" width="52" height="6" fill="#d8d8d8"/></g></g>
+<g transform="translate(100,-30)"><g class="a wheel" style="animation-name:spin"><circle r="30" fill="#2b2b30"/><circle r="12" fill="#d8d8d8"/><rect x="-26" y="-3" width="52" height="6" fill="#d8d8d8"/></g></g></g>
+<g class="a" style="animation-name:lO"><g class="bob"><use href="#lucky"/></g><g class="a" style="animation-name:bag"><path d="M30 -26 l10 -40 l16 6z" fill="#f08a4b" transform="translate(6 0)"/><path d="M42 -68 l-6 -14 M48 -66 l2 -16" stroke="#58a550" stroke-width="5" stroke-linecap="round"/></g></g>
+<g class="a" style="animation-name:eO"><g class="bob"><use href="#eddie"/></g><g class="a" style="animation-name:bag"><use href="#bag"/></g></g>
+<g class="a" style="animation-name:car"><rect x="-170" y="-82" width="340" height="50" rx="16" fill="#e2574c"/><rect x="-164" y="-62" width="328" height="6" fill="#c9453a"/></g>
+</g>
+</g>
+<g class="a" style="animation-name:inner;opacity:0">
+<rect width="1280" height="720" fill="#f6f0de"/><rect y="500" width="1280" height="220" fill="url(#chk)"/>
+<rect x="300" y="36" width="680" height="64" rx="12" fill="#2f7d4f"/><text x="640" y="82" font-size="42" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing="3">SUPERMARKET</text>
+<rect x="60" y="110" width="290" height="360" rx="8" fill="#d9d4c4"/><rect x="60" y="190" width="290" height="8" fill="#a9774a"/><rect x="74" y="138" width="30" height="52" rx="4" fill="#e2574c"/><rect x="112" y="132" width="30" height="58" rx="4" fill="#f2b84b"/><rect x="150" y="126" width="30" height="64" rx="4" fill="#58a550"/><rect x="188" y="138" width="30" height="52" rx="4" fill="#4a90d9"/><rect x="226" y="132" width="30" height="58" rx="4" fill="#a368c9"/><rect x="264" y="126" width="30" height="64" rx="4" fill="#f08a4b"/><rect x="302" y="138" width="30" height="52" rx="4" fill="#e2574c"/><rect x="60" y="278" width="290" height="8" fill="#a9774a"/><rect x="74" y="220" width="30" height="58" rx="4" fill="#58a550"/><rect x="112" y="214" width="30" height="64" rx="4" fill="#4a90d9"/><rect x="150" y="226" width="30" height="52" rx="4" fill="#a368c9"/><rect x="188" y="220" width="30" height="58" rx="4" fill="#f08a4b"/><rect x="226" y="214" width="30" height="64" rx="4" fill="#e2574c"/><rect x="264" y="226" width="30" height="52" rx="4" fill="#f2b84b"/><rect x="302" y="220" width="30" height="58" rx="4" fill="#58a550"/><rect x="60" y="366" width="290" height="8" fill="#a9774a"/><rect x="74" y="302" width="30" height="64" rx="4" fill="#a368c9"/><rect x="112" y="314" width="30" height="52" rx="4" fill="#f08a4b"/><rect x="150" y="308" width="30" height="58" rx="4" fill="#e2574c"/><rect x="188" y="302" width="30" height="64" rx="4" fill="#f2b84b"/><rect x="226" y="314" width="30" height="52" rx="4" fill="#58a550"/><rect x="264" y="308" width="30" height="58" rx="4" fill="#4a90d9"/><rect x="302" y="302" width="30" height="64" rx="4" fill="#a368c9"/><rect x="60" y="454" width="290" height="8" fill="#a9774a"/><rect x="74" y="402" width="30" height="52" rx="4" fill="#e2574c"/><rect x="112" y="396" width="30" height="58" rx="4" fill="#f2b84b"/><rect x="150" y="390" width="30" height="64" rx="4" fill="#58a550"/><rect x="188" y="402" width="30" height="52" rx="4" fill="#4a90d9"/><rect x="226" y="396" width="30" height="58" rx="4" fill="#a368c9"/><rect x="264" y="390" width="30" height="64" rx="4" fill="#f08a4b"/><rect x="302" y="402" width="30" height="52" rx="4" fill="#e2574c"/><rect x="380" y="110" width="290" height="360" rx="8" fill="#d9d4c4"/><rect x="380" y="190" width="290" height="8" fill="#a9774a"/><rect x="394" y="138" width="30" height="52" rx="4" fill="#e2574c"/><rect x="432" y="132" width="30" height="58" rx="4" fill="#f2b84b"/><rect x="470" y="126" width="30" height="64" rx="4" fill="#58a550"/><rect x="508" y="138" width="30" height="52" rx="4" fill="#4a90d9"/><rect x="546" y="132" width="30" height="58" rx="4" fill="#a368c9"/><rect x="584" y="126" width="30" height="64" rx="4" fill="#f08a4b"/><rect x="622" y="138" width="30" height="52" rx="4" fill="#e2574c"/><rect x="380" y="278" width="290" height="8" fill="#a9774a"/><rect x="394" y="220" width="30" height="58" rx="4" fill="#58a550"/><rect x="432" y="214" width="30" height="64" rx="4" fill="#4a90d9"/><rect x="470" y="226" width="30" height="52" rx="4" fill="#a368c9"/><rect x="508" y="220" width="30" height="58" rx="4" fill="#f08a4b"/><rect x="546" y="214" width="30" height="64" rx="4" fill="#e2574c"/><rect x="584" y="226" width="30" height="52" rx="4" fill="#f2b84b"/><rect x="622" y="220" width="30" height="58" rx="4" fill="#58a550"/><rect x="380" y="366" width="290" height="8" fill="#a9774a"/><rect x="394" y="302" width="30" height="64" rx="4" fill="#a368c9"/><rect x="432" y="314" width="30" height="52" rx="4" fill="#f08a4b"/><rect x="470" y="308" width="30" height="58" rx="4" fill="#e2574c"/><rect x="508" y="302" width="30" height="64" rx="4" fill="#f2b84b"/><rect x="546" y="314" width="30" height="52" rx="4" fill="#58a550"/><rect x="584" y="308" width="30" height="58" rx="4" fill="#4a90d9"/><rect x="622" y="302" width="30" height="64" rx="4" fill="#a368c9"/><rect x="380" y="454" width="290" height="8" fill="#a9774a"/><rect x="394" y="402" width="30" height="52" rx="4" fill="#e2574c"/><rect x="432" y="396" width="30" height="58" rx="4" fill="#f2b84b"/><rect x="470" y="390" width="30" height="64" rx="4" fill="#58a550"/><rect x="508" y="402" width="30" height="52" rx="4" fill="#4a90d9"/><rect x="546" y="396" width="30" height="58" rx="4" fill="#a368c9"/><rect x="584" y="390" width="30" height="64" rx="4" fill="#f08a4b"/><rect x="622" y="402" width="30" height="52" rx="4" fill="#e2574c"/><rect x="700" y="110" width="290" height="360" rx="8" fill="#d9d4c4"/><rect x="700" y="190" width="290" height="8" fill="#a9774a"/><rect x="714" y="138" width="30" height="52" rx="4" fill="#e2574c"/><rect x="752" y="132" width="30" height="58" rx="4" fill="#f2b84b"/><rect x="790" y="126" width="30" height="64" rx="4" fill="#58a550"/><rect x="828" y="138" width="30" height="52" rx="4" fill="#4a90d9"/><rect x="866" y="132" width="30" height="58" rx="4" fill="#a368c9"/><rect x="904" y="126" width="30" height="64" rx="4" fill="#f08a4b"/><rect x="942" y="138" width="30" height="52" rx="4" fill="#e2574c"/><rect x="700" y="278" width="290" height="8" fill="#a9774a"/><rect x="714" y="220" width="30" height="58" rx="4" fill="#58a550"/><rect x="752" y="214" width="30" height="64" rx="4" fill="#4a90d9"/><rect x="790" y="226" width="30" height="52" rx="4" fill="#a368c9"/><rect x="828" y="220" width="30" height="58" rx="4" fill="#f08a4b"/><rect x="866" y="214" width="30" height="64" rx="4" fill="#e2574c"/><rect x="904" y="226" width="30" height="52" rx="4" fill="#f2b84b"/><rect x="942" y="220" width="30" height="58" rx="4" fill="#58a550"/><rect x="700" y="366" width="290" height="8" fill="#a9774a"/><rect x="714" y="302" width="30" height="64" rx="4" fill="#a368c9"/><rect x="752" y="314" width="30" height="52" rx="4" fill="#f08a4b"/><rect x="790" y="308" width="30" height="58" rx="4" fill="#e2574c"/><rect x="828" y="302" width="30" height="64" rx="4" fill="#f2b84b"/><rect x="866" y="314" width="30" height="52" rx="4" fill="#58a550"/><rect x="904" y="308" width="30" height="58" rx="4" fill="#4a90d9"/><rect x="942" y="302" width="30" height="64" rx="4" fill="#a368c9"/><rect x="700" y="454" width="290" height="8" fill="#a9774a"/><rect x="714" y="402" width="30" height="52" rx="4" fill="#e2574c"/><rect x="752" y="396" width="30" height="58" rx="4" fill="#f2b84b"/><rect x="790" y="390" width="30" height="64" rx="4" fill="#58a550"/><rect x="828" y="402" width="30" height="52" rx="4" fill="#4a90d9"/><rect x="866" y="396" width="30" height="58" rx="4" fill="#a368c9"/><rect x="904" y="390" width="30" height="64" rx="4" fill="#f08a4b"/><rect x="942" y="402" width="30" height="52" rx="4" fill="#e2574c"/>
+<rect x="980" y="420" width="250" height="130" rx="8" fill="#c9453a"/><rect x="980" y="408" width="250" height="14" fill="#333"/><rect x="1130" y="344" width="64" height="52" rx="6" fill="#4a4a52"/><rect x="1142" y="354" width="40" height="22" fill="#9fd3ff"/>
+<g class="a" style="animation-name:beep;opacity:0"><rect x="1000" y="296" width="110" height="44" rx="14" fill="#fff"/><text x="1055" y="326" font-size="24" font-weight="700" text-anchor="middle" fill="#222">BEEP!</text></g>
+<g transform="translate(0,600)"><g class="a" style="animation-name:party">
+<g transform="translate(-100,0)"><g class="bob" style="animation-delay:-.2s"><use href="#lucky"/></g></g>
+<g class="bob"><use href="#eddie"/></g>
+<g><path d="M70 -146 l18 0" stroke="#aaa" stroke-width="6"/><path d="M92 -112 l140 0 l-24 64 l-92 0z" fill="#c8ccd2" stroke="#8d9299" stroke-width="4"/><path d="M92 -112 l-26 -32 l-14 0" fill="none" stroke="#8d9299" stroke-width="6" stroke-linecap="round"/><circle cx="124" cy="-20" r="14" fill="#333"/><circle cx="200" cy="-20" r="14" fill="#333"/></g>
+<g class="a" style="animation-name:i1;opacity:0"><rect x="112" y="-136" width="26" height="40" rx="4" fill="#fff"/><rect x="112" y="-136" width="26" height="14" rx="4" fill="#4a90d9"/></g>
+<g class="a" style="animation-name:i2;opacity:0"><circle cx="164" cy="-108" r="17" fill="#e2574c"/><path d="M164 -126 q6 -10 12 -8" stroke="#58a550" stroke-width="4" fill="none"/></g>
+<g class="a" style="animation-name:i3;opacity:0"><rect x="180" y="-128" width="48" height="22" rx="11" fill="#e8c07a" transform="rotate(-18 204 -117)"/></g>
+<g class="a" style="animation-name:i4;opacity:0"><path d="M136 -112 l44 -18 l-6 18z" fill="#f08a4b"/><path d="M178 -130 l10 -8 M176 -126 l12 -2" stroke="#58a550" stroke-width="5" stroke-linecap="round"/></g>
+<g class="a" style="animation-name:b1;opacity:0"><rect x="-50" y="-222" width="110" height="42" rx="14" fill="#fff"/><text x="5" y="-194" font-size="22" font-weight="700" text-anchor="middle" fill="#222">Milk!</text></g>
+<g class="a" style="animation-name:b2;opacity:0"><rect x="-50" y="-222" width="110" height="42" rx="14" fill="#fff"/><text x="5" y="-194" font-size="22" font-weight="700" text-anchor="middle" fill="#222">Apples!</text></g>
+<g class="a" style="animation-name:b3;opacity:0"><rect x="-50" y="-222" width="110" height="42" rx="14" fill="#fff"/><text x="5" y="-194" font-size="22" font-weight="700" text-anchor="middle" fill="#222">Bread!</text></g>
+<g class="a" style="animation-name:b4;opacity:0"><rect x="-170" y="-236" width="140" height="42" rx="14" fill="#fff"/><text x="-100" y="-208" font-size="22" font-weight="700" text-anchor="middle" fill="#222">Carrots!</text></g>
+</g></g>
+</g>
+<g><rect x="32" y="28" width="470" height="96" rx="24" fill="#fff" opacity=".92"/><text x="62" y="62" font-size="20" font-weight="700" fill="#2f7d4f" letter-spacing="2">GROCERY RUN</text>
+<text class="a" style="animation-name:c1" x="62" y="100" font-size="30" font-weight="700" fill="#222">Off to the supermarket!</text>
+<text class="a" style="animation-name:c2;opacity:0" x="62" y="100" font-size="30" font-weight="700" fill="#222">Shopping time!</text>
+<text class="a" style="animation-name:c3;opacity:0" x="62" y="100" font-size="30" font-weight="700" fill="#222">Home with the groceries!</text></g>
+</svg>
+</div>
+<div id="movie-play" hidden><button id="movie-play-close" type="button">✕ Close</button>
+<svg viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Animation: Eddie swings and Lucky climbs and rides the slide on the playground">
+<defs><g id="eddieP"><rect x="-22" y="-44" width="15" height="44" rx="7" fill="#4a3426"/><rect x="7" y="-44" width="15" height="44" rx="7" fill="#4a3426"/><rect x="-40" y="-150" width="80" height="118" rx="40" fill="#a8d5ae"/><ellipse cx="-12" cy="-128" rx="14" ry="8" fill="#c9e8ce" opacity=".7"/><circle cx="-14" cy="-100" r="5.5" fill="#1a1a1a"/><circle cx="14" cy="-100" r="5.5" fill="#1a1a1a"/><ellipse cx="-26" cy="-86" rx="7" ry="4.5" fill="#f2a8b0" opacity=".7"/><ellipse cx="26" cy="-86" rx="7" ry="4.5" fill="#f2a8b0" opacity=".7"/><path d="M-9 -84 q9 9 18 0" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/></g>
+<g id="luckyP"><ellipse cx="-14" cy="-150" rx="10" ry="28" fill="#e6d3b3" transform="rotate(-10 -14 -150)"/><ellipse cx="14" cy="-150" rx="10" ry="28" fill="#e6d3b3" transform="rotate(10 14 -150)"/><ellipse cx="-14" cy="-150" rx="5" ry="20" fill="#f2b8bd" transform="rotate(-10 -14 -150)"/><ellipse cx="14" cy="-150" rx="5" ry="20" fill="#f2b8bd" transform="rotate(10 14 -150)"/><ellipse cx="0" cy="-48" rx="34" ry="42" fill="#d9c3a0"/><ellipse cx="-17" cy="-5" rx="15" ry="8" fill="#cdb58f"/><ellipse cx="17" cy="-5" rx="15" ry="8" fill="#cdb58f"/><circle cx="0" cy="-102" r="27" fill="#e6d3b3"/><circle cx="-9" cy="-106" r="3.5" fill="#1a1a1a"/><circle cx="9" cy="-106" r="3.5" fill="#1a1a1a"/><ellipse cx="0" cy="-97" rx="4" ry="3" fill="#f08a9a"/><path d="M-16 -80 q16 9 32 0" fill="none" stroke="#f08a4b" stroke-width="7" stroke-linecap="round"/></g>
+</defs>
+<rect width="1280" height="720" fill="#a8dcff"/>
+<circle cx="1120" cy="110" r="52" fill="#fff3a0"/>
+<g class="k" style="animation-name:cloud;animation-duration:9s;animation-direction:alternate"><ellipse cx="420" cy="120" rx="90" ry="28" fill="#fff"/><ellipse cx="480" cy="104" rx="60" ry="26" fill="#fff"/></g>
+<g class="k" style="animation-name:cloud;animation-duration:11s;animation-direction:alternate"><ellipse cx="800" cy="90" rx="80" ry="24" fill="#fff"/><ellipse cx="850" cy="76" rx="50" ry="22" fill="#fff"/></g>
+<rect y="470" width="1280" height="250" fill="#8fdc7b"/>
+<rect x="60" y="300" width="26" height="190" fill="#8b5a35"/><circle cx="73" cy="270" r="90" fill="#58a550"/>
+<ellipse cx="640" cy="590" rx="620" ry="70" fill="#e8c9a0" opacity=".55"/>
+<g stroke="#4a90d9" stroke-width="12" stroke-linecap="round" fill="none"><path d="M160 200 L100 560 M160 200 L220 560 M440 200 L380 560 M440 200 L500 560"/></g>
+<rect x="150" y="190" width="300" height="20" rx="10" fill="#e2574c"/>
+<g class="k" style="animation-name:swing;animation-duration:2.4s;animation-direction:alternate;transform-origin:300px 200px"><path d="M272 205 L272 430 M328 205 L328 430" stroke="#555" stroke-width="4"/><g transform="translate(300,462)"><g class="bob" style="animation:none"><use href="#eddieP"/></g></g><rect x="252" y="428" width="96" height="14" rx="6" fill="#ffd54f"/></g>
+<g class="k" style="animation-name:high;animation-duration:4.8s"><rect x="330" y="170" width="120" height="44" rx="14" fill="#fff"/><text x="390" y="200" font-size="24" font-weight="700" text-anchor="middle" fill="#222">Higher!</text></g>
+<rect x="740" y="296" width="130" height="14" rx="4" fill="#ffd54f"/><path d="M752 310 L752 560 M858 310 L858 560" stroke="#4a90d9" stroke-width="10" stroke-linecap="round"/>
+<g stroke="#c98f5a" stroke-width="8" stroke-linecap="round"><path d="M706 560 L752 310"/><path d="M728 520 L744 520 M736 470 L752 470 M744 420 L758 420 M750 370 L762 370"/></g>
+<path d="M866 296 L1110 556 L1110 574 L866 316 Z" fill="#e2574c"/><path d="M866 296 L1110 556" stroke="#c9453a" stroke-width="8"/>
+<g class="k" style="animation-name:luck;animation-duration:6s;animation-timing-function:linear"><g class="bob"><use href="#luckyP"/></g></g>
+<g class="k" style="animation-name:whee;animation-duration:6s"><rect x="990" y="440" width="118" height="44" rx="14" fill="#fff"/><text x="1049" y="470" font-size="24" font-weight="700" text-anchor="middle" fill="#222">Wheee!</text></g>
+<rect x="520" y="540" width="210" height="64" rx="10" fill="#c98f5a"/><rect x="532" y="548" width="186" height="46" rx="8" fill="#f1d9a0"/><path d="M590 548 L620 504 L650 548 Z" fill="#e8c88a"/><path d="M670 534 h34 l-5 30 h-24z" fill="#4a90d9"/>
+<g><rect x="32" y="28" width="470" height="96" rx="24" fill="#fff" opacity=".92"/><text x="62" y="62" font-size="20" font-weight="700" fill="#2f7d4f" letter-spacing="2">PLAYGROUND</text><text x="62" y="100" font-size="30" font-weight="700" fill="#222">Eddie and Lucky play!</text></g>
+</svg>
+</div>
+</body>
+</html>
